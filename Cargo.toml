@@ -1,0 +1,39 @@
+[package]
+name = "iop"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "A modern iotop in Rust, powered by eBPF block tracepoints"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rustfika/iop"
+readme = "README.md"
+keywords = ["iotop", "ebpf", "io", "linux", "performance"]
+categories = ["command-line-utilities", "os::linux-apis"]
+
+# Phase 3 deliverable. This Cargo.toml is the placeholder skeleton.
+
+[dependencies]
+obs-core = "0.3"
+obs-proc = "0.1"
+obs-tui  = "0.2"
+
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+ratatui = "0.28"
+crossterm = "0.28"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+aya = "0.13"
+aya-log = "0.2"
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+
+# [patch.crates-io]
+# obs-core = { path = "../obs/crates/obs-core" }
+# obs-proc = { path = "../obs/crates/obs-proc" }
+# obs-tui  = { path = "../obs/crates/obs-tui" }
